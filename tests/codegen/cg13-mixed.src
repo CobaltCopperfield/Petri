@@ -1,0 +1,124 @@
+// CODEGEN: harder combinations -- a call inside a loop condition, calls
+// nested as arguments, return from inside a loop, a member function that
+// returns an object, private members of ANOTHER object of the same class,
+// a long access chain  w . rows [ i ] . cell [ j ] , read() into a parameter,
+// and a float array parameter.
+// Expected output:
+//   6
+//   14
+//   3
+//   -1
+//   425
+//   850
+//   13
+//   3
+//   42
+class MONEY {
+  private integer cents : ;
+  public  set ( integer c ) : void ;
+  public  plus ( MONEY other ) : MONEY ;
+  public  value ( ) : integer ;
+} ;
+
+class ROW {
+  public integer cell : [ 3 ] ;
+} ;
+
+class WORLD {
+  public ROW rows : [ 2 ] ;
+} ;
+
+MONEY :: set ( integer c ) : void ;
+do
+  cents = c ;
+end
+
+MONEY :: plus ( MONEY other ) : MONEY ;
+local
+  MONEY r : ;
+do
+  r . cents = cents + other . cents ;   // private member of another object
+  return ( r ) ;
+end
+
+MONEY :: value ( ) : integer ;
+do
+  return ( cents ) ;
+end
+
+sq ( integer x ) : integer ;
+do
+  return ( x * x ) ;
+end
+
+add ( integer a , integer b ) : integer ;
+do
+  return ( a + b ) ;
+end
+
+firstAbove ( integer a [ 6 ] , integer limit ) : integer ;
+local
+  integer i : ;
+do
+  i = 0 ;
+  while ( i < 6 ) do
+    if ( a [ i ] > limit ) then return ( i ) ; else ;
+    i = i + 1 ;
+  end ;
+  return ( - 1 ) ;
+end
+
+mean ( float xs [ 4 ] ) : float ;
+local
+  integer i : ;
+  float s : ;
+do
+  i = 0 ;
+  while ( i < 4 ) do s = s + xs [ i ] ; i = i + 1 ; end ;
+  return ( s / 4 ) ;
+end
+
+readTwice ( integer n ) : integer ;
+do
+  read ( n ) ;                       // overwrites the parameter's own slot
+  return ( n * 2 ) ;
+end
+
+main
+local
+  integer i : ;
+  integer j : ;
+  integer data : [ 6 ] ;
+  float   xs : [ 4 ] ;
+  MONEY   m1 : ;
+  MONEY   m2 : ;
+  MONEY   m3 : ;
+  WORLD   w : ;
+do
+  i = 0 ;
+  while ( sq ( i ) < 30 ) do i = i + 1 ; end ;
+  write ( i ) ;                                        // 6
+  write ( add ( sq ( 3 ) , add ( sq ( 2 ) , 1 ) ) ) ;  // 14
+  i = 0 ;
+  while ( i < 6 ) do data [ i ] = i * 3 ; i = i + 1 ; end ;
+  write ( firstAbove ( data , 7 ) ) ;                  // 3
+  write ( firstAbove ( data , 100 ) ) ;                // -1
+  m1 . set ( 250 ) ;
+  m2 . set ( 175 ) ;
+  m3 = m1 . plus ( m2 ) ;
+  write ( m3 . value ( ) ) ;                           // 425
+  write ( m1 . plus ( m2 ) . plus ( m3 ) . value ( ) ) ; // 850
+  i = 0 ;
+  while ( i < 2 ) do
+    j = 0 ;
+    while ( j < 3 ) do
+      w . rows [ i ] . cell [ j ] = 10 * i + j ;
+      j = j + 1 ;
+    end ;
+    i = i + 1 ;
+  end ;
+  write ( w . rows [ 1 ] . cell [ 2 ] + w . rows [ 0 ] . cell [ 1 ] ) ;  // 13
+  xs [ 0 ] = 1.0 ; xs [ 1 ] = 2.0 ; xs [ 2 ] = 3.5 ; xs [ 3 ] = 5.5 ;
+  write ( mean ( xs ) ) ;                              // 3
+  write ( readTwice ( 0 ) ) ;                          // input 21 -> 42
+end

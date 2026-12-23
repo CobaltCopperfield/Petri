@@ -1,0 +1,29 @@
+// ERROR CASE (design project rules): programs that pass type checking but
+// cannot be given storage or addresses by the code generator.
+class GRID {
+  public integer cells : [ ] ;          // E31: object size cannot be computed
+} ;
+
+total ( integer m [ ] [ ] ) : integer ;
+do
+  return ( m [ 1 ] [ 2 ] ) ;            // E32: inner bound unknown
+end
+
+copy ( integer a [ ] , integer b [ ] ) : void ;
+do
+  a = b ;                               // E33: neither size is known
+end
+
+main
+local
+  integer loose : [ ] ;                 // E31 (and W06)
+  integer v : [ 4 ] ;
+  integer w : [ 2 ] [ 3 ] ;
+  GRID    g : ;
+do
+  v [ 4 ] = 1 ;                         // W12: constant subscript out of range
+  write ( total ( w ) ) ;
+  copy ( v , v ) ;
+  write ( g . cells [ 0 ] ) ;
+  write ( loose [ 0 ] ) ;
+end

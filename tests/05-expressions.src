@@ -1,0 +1,64 @@
+// Every operator: all six relOp, all three addOp, all three multOp, both
+// signs, not, parentheses, both numeric literal forms, and expressions used
+// in every context that accepts one.
+
+f ( integer x ) : integer ;
+do
+  return ( x ) ;
+end
+
+main
+local
+  integer a : ;
+  integer b : ;
+  float   c : ;
+do
+  a = 1 ;
+  b = 2 ;
+  c = 1.5 ;
+  c = 2.0e3 ;
+  c = 1.0e-4 ;
+
+  /* addOp and multOp */
+  a = a + b ;
+  a = a - b ;
+  a = a or b ;
+  a = a * b ;
+  a = a / b ;
+  a = a and b ;
+
+  /* sign and not */
+  a = - a ;
+  a = + a ;
+  a = not a ;
+  a = not ( a and b ) ;
+  a = - ( a + b ) * - b ;
+
+  /* precedence and parentheses */
+  a = a + b * a - b / a ;
+  a = ( a + b ) * ( a - b ) ;
+
+  /* relOp, as the expr of an assignment (exprTail) */
+  a = a == b ;
+  a = a <> b ;
+  a = a < b ;
+  a = a > b ;
+  a = a <= b ;
+  a = a >= b ;
+
+  /* relExpr, as the condition of if and while */
+  if ( a == b ) then else ;
+  if ( a <> b ) then else ;
+  if ( a < b )  then a = 1 ; else b = 1 ; ;
+  if ( a > b )  then do a = 2 ; end else do b = 2 ; end ;
+  while ( a <= b ) ;
+  while ( a >= b ) a = a - 1 ; ;
+
+  /* aParams: empty, one, many; expressions as arguments */
+  a = f ( a ) ;
+  a = f ( a + b * 2 ) ;
+  a = f ( f ( a ) ) ;
+
+  write ( a * b + 1 ) ;
+  return ( a ) ;
+end

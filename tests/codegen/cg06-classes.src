@@ -1,0 +1,76 @@
+// CODEGEN: data members, member functions, the hidden receiver (this),
+// private members used inside their own class, a member function calling
+// another member function, and members accessed through objects.
+// Expected output:
+//   19
+//   98
+//   215
+//   25
+//   0
+class COUNTER {
+  private integer value : ;
+  private integer step  : ;
+  public  init ( integer start , integer by ) : void ;
+  public  tick ( ) : void ;
+  public  twice ( ) : void ;
+  public  get ( ) : integer ;
+} ;
+
+class POINT {
+  public float x : ;
+  public float y : ;
+  public dist2 ( POINT other ) : float ;
+} ;
+
+COUNTER :: init ( integer start , integer by ) : void ;
+do
+  value = start ;
+  step  = by ;
+end
+
+COUNTER :: tick ( ) : void ;
+do
+  value = value + step ;
+end
+
+COUNTER :: twice ( ) : void ;
+do
+  tick ( ) ;          // unqualified call: receiver is this
+  tick ( ) ;
+end
+
+COUNTER :: get ( ) : integer ;
+do
+  return ( value ) ;
+end
+
+POINT :: dist2 ( POINT other ) : float ;
+local
+  float dx : ;
+  float dy : ;
+do
+  dx = x - other . x ;
+  dy = y - other . y ;
+  return ( dx * dx + dy * dy ) ;
+end
+
+main
+local
+  COUNTER a : ;
+  COUNTER b : ;
+  POINT   p : ;
+  POINT   q : ;
+do
+  a . init ( 10 , 3 ) ;
+  b . init ( 100 , - 1 ) ;
+  a . tick ( ) ;
+  a . twice ( ) ;
+  b . twice ( ) ;
+  write ( a . get ( ) ) ;        // 19
+  write ( b . get ( ) ) ;        // 98
+  write ( a . get ( ) + b . get ( ) * 2 ) ;  // 215
+  p . x = 1.0 ; p . y = 2.0 ;
+  q . x = 4.0 ; q . y = 6.0 ;
+  write ( p . dist2 ( q ) ) ;    // 25
+  write ( q . dist2 ( q ) ) ;    // 0
+end

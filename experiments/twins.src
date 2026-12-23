@@ -1,0 +1,14 @@
+twins ( integer w , integer h ) : integer ;
+local
+  integer a : ;
+  integer b : ;
+do
+  a = w * h + 0 ;
+  b = w * h + 2 * 3 ;
+  return ( a + b ) ;
+end
+
+main
+do
+  write ( twins ( 4 , 5 ) ) ;
+end

@@ -1,0 +1,95 @@
+// CODEGEN: one- and two-dimensional arrays, row-major address arithmetic,
+// arrays passed by address (callee changes are visible to the caller),
+// a partially subscripted row passed as a 1-D array, whole-array copy.
+// Expected output:
+//   3
+//   0
+//   5
+//   2
+//   7
+//   4
+//   1
+//   6
+//   7
+//   36
+//   23
+//   11
+//   46
+//   86
+//   3.75
+fill ( integer a [ 8 ] , integer n ) : void ;
+local
+  integer i : ;
+do
+  i = 0 ;
+  while ( i < n ) do
+    a [ i ] = ( i * 37 + 11 ) - ( i * 37 + 11 ) / 8 * 8 ;   // pseudo-random 0..7
+    i = i + 1 ;
+  end ;
+end
+
+sort ( integer a [ 8 ] , integer n ) : void ;
+local
+  integer i : ;
+  integer j : ;
+  integer t : ;
+do
+  i = 0 ;
+  while ( i < n - 1 ) do
+    j = 0 ;
+    while ( j < n - 1 - i ) do
+      if ( a [ j ] > a [ j + 1 ] ) then do
+        t = a [ j ] ;
+        a [ j ] = a [ j + 1 ] ;
+        a [ j + 1 ] = t ;
+      end else ;
+      j = j + 1 ;
+    end ;
+    i = i + 1 ;
+  end ;
+end
+
+rowsum ( integer r [ 4 ] ) : integer ;
+local
+  integer k : ;
+  integer s : ;
+do
+  k = 0 ; s = 0 ;
+  while ( k < 4 ) do s = s + r [ k ] ; k = k + 1 ; end ;
+  return ( s ) ;
+end
+
+main
+local
+  integer v : [ 8 ] ;
+  integer w : [ 8 ] ;
+  integer m : [ 3 ] [ 4 ] ;
+  float   p : [ 2 ] [ 2 ] ;
+  integer i : ;
+  integer j : ;
+do
+  fill ( v , 8 ) ;
+  i = 0 ;
+  while ( i < 8 ) do write ( v [ i ] ) ; i = i + 1 ; end ;   // 3 0 5 2 7 4 1 6
+  w = v ;                                                    // element copy
+  sort ( v , 8 ) ;
+  write ( v [ 0 ] * 10 + v [ 7 ] ) ;                         // 7
+  write ( w [ 0 ] * 10 + w [ 7 ] ) ;                         // 36 (copy unchanged)
+
+  i = 0 ;
+  while ( i < 3 ) do
+    j = 0 ;
+    while ( j < 4 ) do
+      m [ i ] [ j ] = i * 10 + j ;
+      j = j + 1 ;
+    end ;
+    i = i + 1 ;
+  end ;
+  write ( m [ 2 ] [ 3 ] ) ;                                  // 23
+  write ( m [ 1 ] [ 0 ] + m [ 0 ] [ 1 ] ) ;                  // 11
+  write ( rowsum ( m [ 1 ] ) ) ;                             // 46
+  write ( rowsum ( m [ 2 ] ) ) ;                             // 86
+
+  p [ 0 ] [ 0 ] = 1.5 ; p [ 1 ] [ 1 ] = 2.5 ;
+  write ( p [ 0 ] [ 0 ] * p [ 1 ] [ 1 ] + p [ 0 ] [ 1 ] ) ;  // 3.75 (p[0][1] starts at 0)
+end

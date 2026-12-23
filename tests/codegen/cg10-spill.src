@@ -1,0 +1,68 @@
+// CODEGEN: register pressure. Each operator below waits for its right
+// operand, so eleven partial sums ( x1 + x2 ), ( x3 + x4 ), ... are alive at
+// the same time -- more than the nine integer registers. The code
+// generator must then choose a register whose value is still needed and store
+// it in its tempvar slot (look for "# ST t" in outputs/program.s).
+// The values come from a call, so the DAG cannot fold them at compile time.
+// The product wraps around in 32-bit arithmetic.
+// Expected output:
+//   598124855
+//   23
+id ( integer k ) : integer ;
+do
+  return ( k ) ;
+end
+
+main
+local
+  integer x1 : ;
+  integer x2 : ;
+  integer x3 : ;
+  integer x4 : ;
+  integer x5 : ;
+  integer x6 : ;
+  integer x7 : ;
+  integer x8 : ;
+  integer x9 : ;
+  integer x10 : ;
+  integer x11 : ;
+  integer x12 : ;
+  integer x13 : ;
+  integer x14 : ;
+  integer x15 : ;
+  integer x16 : ;
+  integer x17 : ;
+  integer x18 : ;
+  integer x19 : ;
+  integer x20 : ;
+  integer x21 : ;
+  integer x22 : ;
+  integer res : ;
+do
+  x1 = id ( 1 ) ;
+  x2 = id ( 2 ) ;
+  x3 = id ( 3 ) ;
+  x4 = id ( 4 ) ;
+  x5 = id ( 5 ) ;
+  x6 = id ( 6 ) ;
+  x7 = id ( 7 ) ;
+  x8 = id ( 8 ) ;
+  x9 = id ( 9 ) ;
+  x10 = id ( 10 ) ;
+  x11 = id ( 11 ) ;
+  x12 = id ( 12 ) ;
+  x13 = id ( 13 ) ;
+  x14 = id ( 14 ) ;
+  x15 = id ( 15 ) ;
+  x16 = id ( 16 ) ;
+  x17 = id ( 17 ) ;
+  x18 = id ( 18 ) ;
+  x19 = id ( 19 ) ;
+  x20 = id ( 20 ) ;
+  x21 = id ( 21 ) ;
+  x22 = id ( 22 ) ;
+  res = ( x1 + x2 ) * ( ( x3 + x4 ) * ( ( x5 + x6 ) * ( ( x7 + x8 ) * ( ( x9 + x10 ) * ( ( x11 + x12 ) * ( ( x13 + x14 ) * ( ( x15 + x16 ) * ( ( x17 + x18 ) * ( ( x19 + x20 ) * ( ( x21 + x22 ) ) ) ) ) ) ) ) ) ) ) ;
+  write ( res ) ;
+  res = ( x1 + x2 ) - ( ( x3 + x4 ) - ( ( x5 + x6 ) - ( ( x7 + x8 ) - ( ( x9 + x10 ) - ( ( x11 + x12 ) - ( ( x13 + x14 ) - ( ( x15 + x16 ) - ( ( x17 + x18 ) - ( ( x19 + x20 ) - ( ( x21 + x22 ) ) ) ) ) ) ) ) ) ) ) ;
+  write ( res ) ;
+end

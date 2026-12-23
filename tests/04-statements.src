@@ -1,0 +1,44 @@
+// Every statement form, and all three forms of statBlock: a do..end block,
+// a single statement, and the empty block.  Also nested control structures.
+
+main
+local
+  integer a : ;
+  integer b : ;
+do
+  a = 0 ;
+  b = 1 ;
+
+  read ( a ) ;
+  write ( a ) ;
+
+  /* statBlock as a do..end block */
+  if ( a < b ) then do
+    a = 1 ;
+    b = 2 ;
+  end else do
+    a = 2 ;
+  end ;
+
+  /* statBlock as a single statement */
+  if ( a == b ) then a = 3 ; else b = 3 ; ;
+
+  /* statBlock empty on both arms: an empty block is NOTHING, not ';' */
+  if ( a > b ) then else ;
+
+  /* while with each statBlock form */
+  while ( a < b ) do
+    a = a + 1 ;
+  end ;
+  while ( a < b ) a = a + 1 ; ;
+  while ( a < b ) ;
+
+  /* nesting */
+  while ( a < b ) do
+    if ( a <> b ) then do
+      while ( b > a ) do
+        b = b - 1 ;
+      end ;
+    end else b = 0 ; ;
+  end ;
+end

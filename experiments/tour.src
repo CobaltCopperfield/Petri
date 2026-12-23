@@ -1,0 +1,52 @@
+// language tour: classes, inheritance, arrays, loops.
+class SHAPE {
+  public  integer sides : ;
+  public  describe ( ) : void ;
+} ;
+
+class SQUARE inherits SHAPE {
+  private float edge : ;
+  public  init ( float e ) : void ;
+  public  area ( ) : float ;
+} ;
+
+SHAPE :: describe ( ) : void ;
+do
+  write ( sides ) ;
+end
+
+SQUARE :: init ( float e ) : void ;
+do
+  sides = 4 ;
+  edge = e ;
+end
+
+SQUARE :: area ( ) : float ;
+do
+  return ( edge * edge ) ;
+end
+
+sum ( integer a [ ] , integer n ) : integer ;
+local
+  integer i : ;
+  integer s : ;
+do
+  while ( i < n ) do
+    s = s + a [ i ] ;
+    i = i + 1 ;
+  end ;
+  return ( s ) ;
+end
+
+main
+local
+  SQUARE  q : ;
+  integer v : [ 3 ] ;
+do
+  q . init ( 1.5 ) ;
+  q . describe ( ) ;
+  write ( q . area ( ) ) ;
+
+  v [ 0 ] = 10 ; v [ 1 ] = 20 ; v [ 2 ] = 12 ;
+  if ( sum ( v , 3 ) == 42 ) then write ( 1 ) ; else write ( 0 ) ; ;
+end

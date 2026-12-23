@@ -1,0 +1,50 @@
+// Function definitions: free functions and out-of-line member definitions
+// using the scope resolution operator, empty and multi parameter lists,
+// array parameters, every return type, and local declaration blocks.
+
+class STACK {
+  public integer items : [ 64 ] ;
+  public push ( integer v ) : void ;
+  public size ( ) : integer ;
+} ;
+
+/* out-of-line member definitions -- funcHeadTail with sr */
+STACK :: push ( integer v ) : void ;
+local
+  integer i : ;
+do
+  i = v ;
+end
+
+STACK :: size ( ) : integer ;
+do
+  return ( 0 ) ;
+end
+
+/* free function, no parameters, void */
+tick ( ) : void ;
+do
+end
+
+/* several parameters, including arrays and a class type */
+mix ( integer a , float b [ 10 ] , STACK s , integer grid [ 3 ] [ 3 ] ) : float ;
+local
+  float r : ;
+  STACK t : ;
+do
+  r = b [ 0 ] ;
+  return ( r ) ;
+end
+
+/* returns a class type */
+build ( ) : STACK ;
+local
+  STACK s : ;
+do
+  return ( s ) ;
+end
+
+main
+do
+  tick ( ) ;
+end

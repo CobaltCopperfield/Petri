@@ -1,0 +1,69 @@
+// ===================================================================
+// SEMANTICALLY CLEAN PROGRAM
+//
+// The counterpart of s1-errors.src: it exercises the same features --
+// inheritance, member access through the implicit receiver, out-of-line
+// member definitions, arrays, calls, control flow -- but violates no rule.
+// The analyser must report ZERO errors and ZERO warnings on it, which is
+// what shows that the rules do not fire on correct code.
+// ===================================================================
+
+class POINT {
+  public integer x : ;
+  public integer y : ;
+  public sum ( ) : integer ;
+} ;
+
+class SHAPE inherits POINT {
+  public integer sides : ;
+  public perimeter ( integer edge ) : integer ;
+} ;
+
+/* out-of-line definitions; the members are reached through the implicit
+   receiver, so 'x' and 'y' resolve in the enclosing class scope */
+POINT :: sum ( ) : integer ;
+do
+  return ( x + y ) ;
+end
+
+SHAPE :: perimeter ( integer edge ) : integer ;
+do
+  return ( sides * edge ) ;
+end
+
+/* a free function */
+area ( integer w , integer h ) : integer ;
+do
+  return ( w * h ) ;
+end
+
+main
+local
+  integer w     : ;
+  integer h     : ;
+  integer total : ;
+  integer sizes : [ 4 ] ;
+  POINT   p     : ;
+  SHAPE   s     : ;
+do
+  read ( w ) ;
+  read ( h ) ;
+
+  total = area ( w , h ) ;
+  sizes [ 0 ] = total ;
+
+  p . x = 1 ;
+  p . y = 2 ;
+  total = total + p . sum ( ) ;
+
+  s . sides = 4 ;
+  s . x = 0 ;                            /* inherited from POINT */
+  s . y = 0 ;
+  total = total + s . perimeter ( sizes [ 0 ] ) ;
+
+  if ( total > 0 ) then write ( total ) ; else write ( 0 ) ; ;
+
+  while ( h > 0 ) do
+    h = h - 1 ;
+  end ;
+end

@@ -1,0 +1,49 @@
+// CODEGEN: integer arithmetic, precedence, unary sign, truncating division
+// and the logical operators. a and b are read from the input, so the
+// operations cannot be folded at compile time (only 100 / 7 * 7 is).
+// Input (cg01-arith.in): 17 5
+// Expected output:
+//   27
+//   44
+//   3
+//   -3
+//   10
+//   98
+//   3
+//   1
+//   0
+//   1
+//   0
+//   1
+//   1
+//   0
+//   1
+//   1
+//   12345000
+main
+local
+  integer a : ;
+  integer b : ;
+  integer c : ;
+do
+  read ( a ) ;                   // 17
+  read ( b ) ;                   // 5
+  write ( a + b * 2 ) ;          // 27
+  write ( ( a + b ) * 2 ) ;      // 44
+  write ( a / b ) ;              // 3
+  write ( - a / b ) ;            // -3  (truncates toward zero)
+  write ( a - b - 2 ) ;          // 10  (left associative)
+  write ( 100 / 7 * 7 ) ;        // 98  (folded at compile time)
+  c = - ( a - 20 ) ;
+  write ( c ) ;                  // 3
+  write ( a and b ) ;            // 1
+  write ( a and 0 ) ;            // 0
+  write ( 0 or b ) ;             // 1
+  write ( not a ) ;              // 0
+  write ( not ( a - 17 ) ) ;     // 1
+  write ( a > b ) ;              // 1
+  write ( a <= b ) ;             // 0
+  write ( a <> b ) ;             // 1
+  write ( a == 17 ) ;            // 1
+  write ( 12345 * 1000 ) ;       // 12345000 (32-bit integers)
+end

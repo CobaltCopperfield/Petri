@@ -1,0 +1,11 @@
+// ERROR CASE: malformed expressions - a missing operand, an unclosed
+// parenthesis, and an operator with nothing to its left.
+main
+local
+  integer a : ;
+do
+  a = a + ;
+  a = ( a + 1 ;
+  a = * 3 ;
+  a = 1 ;
+end

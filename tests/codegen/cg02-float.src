@@ -1,0 +1,55 @@
+// CODEGEN: float arithmetic, integer-to-float widening (W03), float
+// comparisons, float parameters and float return values.
+// Input (cg02-float.in): 1.5 2.25 7
+// Expected output:
+//   3.75
+//   3.375
+//   0.75
+//   3
+//   8.5
+//   4.5
+//   3.5
+//   3.5
+//   -2.25
+//   1
+//   0
+//   1
+//   100
+//   1
+half ( float x ) : float ;
+do
+  return ( x / 2.0 ) ;
+end
+
+avg ( integer a , integer b ) : float ;
+local
+  float s : ;
+do
+  s = a + b ;                    // widened
+  return ( s / 2 ) ;             // mixed: 2 is widened
+end
+
+main
+local
+  float f : ;
+  float g : ;
+  integer i : ;
+do
+  read ( f ) ;                   // 1.5
+  read ( g ) ;                   // 2.25
+  write ( f + g ) ;              // 3.75
+  write ( f * g ) ;              // 3.375
+  write ( g - f ) ;              // 0.75
+  write ( f / 0.5 ) ;            // 3
+  read ( i ) ;                   // 7
+  write ( i + f ) ;              // 8.5
+  write ( half ( 9.0 ) ) ;       // 4.5
+  write ( half ( i ) ) ;         // 3.5  (argument widened)
+  write ( avg ( 3 , 4 ) ) ;      // 3.5
+  write ( - g ) ;                // -2.25
+  write ( f < g ) ;              // 1
+  write ( f >= g ) ;             // 0
+  write ( i > f ) ;              // 1  (compared as floats)
+  write ( 1.0e2 ) ;              // 100
+  if ( f * 2.0 == 3.0 ) then write ( 1 ) ; else write ( 0 ) ; ;
+end

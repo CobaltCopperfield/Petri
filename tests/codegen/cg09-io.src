@@ -1,0 +1,35 @@
+// CODEGEN: read() into integer and float variables, an array element and an
+// object member; the values typed by the user drive the computation.
+// Expected output:
+//   40
+//   30
+//   -20
+//   10
+//   10
+class ACC {
+  public float total : ;
+} ;
+
+main
+local
+  integer n : ;
+  integer i : ;
+  integer data : [ 10 ] ;
+  float   f : ;
+  ACC     acc : ;
+do
+  read ( n ) ;                   // how many integers follow
+  i = 0 ;
+  while ( i < n ) do
+    read ( data [ i ] ) ;
+    i = i + 1 ;
+  end ;
+  read ( f ) ;
+  read ( acc . total ) ;
+  i = n - 1 ;
+  while ( i >= 0 ) do            // echo in reverse order
+    write ( data [ i ] ) ;
+    i = i - 1 ;
+  end ;
+  write ( f * acc . total ) ;
+end

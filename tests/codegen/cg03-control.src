@@ -1,0 +1,55 @@
+// CODEGEN: nested while / if, empty branches, single-statement blocks,
+// relational results stored in variables and combined with and / or / not.
+// Expected output:
+//   15
+//   1
+//   6
+//   8
+//   10
+//   -1
+//   99
+//   0
+main
+local
+  integer i : ;
+  integer j : ;
+  integer count : ;
+  integer even : ;
+  integer big : ;
+  integer one : ;
+do
+  // nested loop count: 1 + 2 + 3 + 4 + 5
+  i = 1 ;
+  count = 0 ;
+  while ( i <= 5 ) do
+    j = 1 ;
+    while ( j <= i ) do
+      count = count + 1 ;
+      j = j + 1 ;
+    end ;
+    i = i + 1 ;
+  end ;
+  write ( count ) ;                         // 15
+
+  // write i when (i is even and i > 4) or i == 1
+  i = 1 ;
+  while ( i <= 10 ) do
+    even = i - i / 2 * 2 == 0 ;
+    big  = i > 4 ;
+    one  = i == 1 ;
+    if ( ( even and big ) or one == 1 ) then
+      write ( i ) ;
+    else ;
+    i = i + 1 ;
+  end ;                                     // 1 6 8 10
+
+  // if with an empty then-branch
+  if ( count > 100 ) then else write ( - 1 ) ; ;   // -1
+
+  // not in a condition: not (15 - 15) = 1
+  if ( not ( count - 15 ) == 1 ) then write ( 99 ) ; else write ( 0 ) ; ;  // 99
+
+  // loop whose condition is false at compile time
+  while ( 1 > 2 ) write ( 777 ) ; ;
+  write ( 0 ) ;
+end

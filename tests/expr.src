@@ -1,0 +1,26 @@
+// Expression and statement coverage: every operator class, unary sign and
+// not, parenthesised sub-expressions, multi-dimensional array indexing,
+// and both statBlock forms (a single statement, and a do..end block).
+main
+local
+  integer a : ;
+  integer b : ;
+  float   c : ;
+  integer m : [ 3 ] [ 4 ] ;
+do
+  a = 1 ;
+  b = 2 ;
+  c = 3.14 ;
+  a = a + b * 2 - 1 ;
+  a = ( a + b ) * ( a - b ) ;
+  a = - a ;
+  a = not a ;
+  a = a and b or a ;
+  m [ 1 ] [ 2 ] = a ;
+  read ( m [ 0 ] [ 0 ] ) ;
+  write ( a * b + c ) ;
+  if ( a <= b ) then a = 1 ; else a = 2 ; ;
+  while ( a <> b ) do
+    a = a + 1 ;
+  end ;
+end

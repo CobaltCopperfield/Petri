@@ -1,0 +1,21 @@
+// CODEGEN (run-time error): every subscript is checked against its declared
+// bound; an index outside 0..bound-1 stops the program with the source line.
+// Expected output:
+//   0
+//   1
+//   4
+//   9
+//   16
+//   runtime error at line 17: subscript 5 is outside the range 0..4
+main
+local
+  integer a : [ 5 ] ;
+  integer i : ;
+do
+  i = 0 ;
+  while ( i <= 5 ) do
+    a [ i ] = i * i ;
+    write ( a [ i ] ) ;
+    i = i + 1 ;
+  end ;
+end

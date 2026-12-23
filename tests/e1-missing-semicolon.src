@@ -1,0 +1,18 @@
+// ERROR CASE: missing ';' after a member declaration (line 4) and after an
+// assignment (line 12).
+class BASE {
+  public integer tag :
+} ;
+
+helper ( integer a ) : integer ;
+local
+  integer t : ;
+do
+  t = a + 1
+  return ( t ) ;
+end
+
+main
+do
+  write ( 1 ) ;
+end

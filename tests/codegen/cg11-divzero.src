@@ -1,0 +1,16 @@
+// CODEGEN (run-time error): integer division by zero is detected before the
+// idiv instruction; the program reports the source line and exits with 1.
+// Expected output:
+//   10
+//   runtime error at line 14: division by zero
+main
+local
+  integer a : ;
+  integer b : ;
+do
+  a = 10 ;
+  b = 0 ;
+  write ( a ) ;
+  write ( a / b ) ;
+  write ( 999 ) ;
+end

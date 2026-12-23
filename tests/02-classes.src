@@ -1,0 +1,31 @@
+// Class declarations: with and without inherits, a multiple-inheritance list,
+// both visibilities, and both member forms (function member and data member).
+// Data members cover primType and class-typed declarations, sized and unsized
+// arrays, and both return-type forms on member functions.
+
+class SHAPE {
+  public  integer sides : ;
+  private float   area  : ;
+  public  draw ( ) : void ;
+} ;
+
+class COLOUR {
+  private integer rgb : ;
+} ;
+
+class SQUARE inherits SHAPE {
+  public  integer corner : [ 4 ] [ 2 ] ;
+  private float   scale  : [ ] ;
+  public  COLOUR  fill   : ;
+  public  SHAPE   parts  : [ 8 ] ;
+  public  resize ( float f ) : float ;
+  private reset ( ) : void ;
+} ;
+
+class SPRITE inherits SHAPE , COLOUR , SQUARE {
+  private integer z : ;
+} ;
+
+main
+do
+end

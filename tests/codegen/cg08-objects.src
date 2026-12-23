@@ -1,0 +1,84 @@
+// CODEGEN: arrays of objects, objects that contain arrays and other
+// objects, a function that returns an object (caller-allocated result
+// buffer), a member access on a call result  f ( ) . x , and object
+// parameters passed by address.
+// Expected output:
+//   3
+//   26
+//   39
+//   8.5
+//   20
+//   3
+//   1
+class VEC {
+  public float x : ;
+  public float y : ;
+} ;
+
+class POLY {
+  public integer n : ;
+  public VEC     pt : [ 4 ] ;
+  public VEC     origin : ;
+  public add ( float x , float y ) : void ;
+  public sumx ( ) : float ;
+} ;
+
+POLY :: add ( float x , float y ) : void ;
+do
+  pt [ n ] . x = x + origin . x ;
+  pt [ n ] . y = y + origin . y ;
+  n = n + 1 ;
+end
+
+POLY :: sumx ( ) : float ;
+local
+  integer i : ;
+  float   s : ;
+do
+  i = 0 ;
+  while ( i < n ) do s = s + pt [ i ] . x ; i = i + 1 ; end ;
+  return ( s ) ;
+end
+
+mkvec ( float a , float b ) : VEC ;
+local
+  VEC v : ;
+do
+  v . x = a ;
+  v . y = b ;
+  return ( v ) ;
+end
+
+scale ( VEC v , float k ) : void ;
+do
+  v . x = v . x * k ;
+  v . y = v . y * k ;
+end
+
+main
+local
+  POLY    p : ;
+  VEC     r : ;
+  VEC     list : [ 3 ] ;
+  integer i : ;
+do
+  p . origin = mkvec ( 10.0 , 20.0 ) ;
+  p . add ( 1.0 , 2.0 ) ;
+  p . add ( 3.0 , 4.0 ) ;
+  p . add ( 5.0 , 6.0 ) ;
+  write ( p . n ) ;                      // 3
+  write ( p . pt [ 2 ] . y ) ;           // 26
+  write ( p . sumx ( ) ) ;               // 39
+  write ( mkvec ( 7.5 , 8.5 ) . y ) ;    // 8.5
+  r = mkvec ( 2.0 , 3.0 ) ;
+  scale ( r , 4.0 ) ;                    // r changed through its address
+  write ( r . x + r . y ) ;              // 20
+  i = 0 ;
+  while ( i < 3 ) do
+    list [ i ] = mkvec ( i , i * i ) ;   // integers widened to float
+    i = i + 1 ;
+  end ;
+  write ( list [ 2 ] . y - list [ 1 ] . x ) ;   // 3
+  scale ( list [ 2 ] , 0.5 ) ;
+  write ( list [ 2 ] . x ) ;             // 1
+end

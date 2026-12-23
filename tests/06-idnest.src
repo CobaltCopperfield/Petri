@@ -1,0 +1,46 @@
+// The idnest chains -- the part of the grammar that needed the heaviest
+// left factoring, because a variable and a function call share the prefix
+// {{idnest}} id and differ only in how the chain ends.
+// Also multi-argument calls (aParamsTail).
+
+class NODE {
+  public integer value : ;
+  public NODE    next  : ;
+  public get ( ) : NODE ;
+  public set ( integer v , integer w ) : void ;
+} ;
+
+main
+local
+  integer x : ;
+  NODE    n : ;
+  NODE    list : [ 4 ] ;
+do
+  x = 0 ;
+
+  /* chain ending in a variable -- assignment */
+  n . value = 1 ;
+  n . next . value = 2 ;
+  list [ 0 ] . value = 3 ;
+  list [ 0 ] . next . value = 4 ;
+
+  /* chain ending in a call -- statement */
+  n . set ( 1 , 2 ) ;
+  n . get ( ) . set ( 3 , 4 ) ;
+  list [ 1 ] . set ( 5 , 6 ) ;
+
+  /* chains inside an expression */
+  x = n . value ;
+  x = n . next . value ;
+  x = list [ 2 ] . value ;
+  x = n . get ( ) . value ;
+
+  /* chains as the variable of a read */
+  read ( n . value ) ;
+  read ( n . next . value ) ;
+  read ( list [ 3 ] . value ) ;
+  read ( n . get ( ) . value ) ;
+
+  /* several arguments, each an expression */
+  n . set ( x + 1 , x * 2 ) ;
+end

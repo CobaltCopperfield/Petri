@@ -1,0 +1,10 @@
+// ERROR CASE: structural faults - a class body never closed, a function body
+// with no 'do', and a 'main' that is missing entirely.
+class BROKEN {
+  public integer x : ;
+
+f ( ) : void ;
+local
+  integer y : ;
+  y = 1 ;
+end

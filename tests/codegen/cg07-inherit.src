@@ -1,0 +1,66 @@
+// CODEGEN: single and multiple inheritance. Base sub-objects are laid out
+// first, so a member inherited from the SECOND base sits at a non-zero
+// offset; calling its member function must adjust the receiver address.
+// Also: inherited members used inside a derived member function, passing
+// a derived object where a base is expected, and slicing assignment.
+// Expected output:
+//   7
+//   12
+//   60
+//   14
+//   34
+//   3
+class NAMED {
+  public integer id : ;
+  public showId ( ) : void ;
+} ;
+
+class SIZED {
+  public integer w : ;
+  public integer h : ;
+  public area ( ) : integer ;
+} ;
+
+class BOX inherits NAMED , SIZED {
+  public integer depth : ;
+  public volume ( ) : integer ;
+} ;
+
+NAMED :: showId ( ) : void ;
+do
+  write ( id ) ;
+end
+
+SIZED :: area ( ) : integer ;
+do
+  return ( w * h ) ;
+end
+
+BOX :: volume ( ) : integer ;
+do
+  return ( area ( ) * depth ) ;   // inherited member function, adjusted this
+end
+
+perimeter ( SIZED s ) : integer ;
+do
+  return ( 2 * ( s . w + s . h ) ) ;
+end
+
+main
+local
+  BOX   b : ;
+  SIZED s : ;
+do
+  b . id = 7 ;
+  b . w = 3 ;
+  b . h = 4 ;
+  b . depth = 5 ;
+  b . showId ( ) ;               // 7
+  write ( b . area ( ) ) ;       // 12   (receiver = b + 4)
+  write ( b . volume ( ) ) ;     // 60
+  write ( perimeter ( b ) ) ;    // 14   (argument = address of SIZED part)
+  s = b ;                        // copies the SIZED part only
+  write ( s . w * 10 + s . h ) ; // 34
+  s . w = 9 ;
+  write ( b . w ) ;              // 3    (b is unchanged)
+end

@@ -1,0 +1,6 @@
+// Smallest legal program: no classes, no functions, an empty body.
+// Exercises  prog -> classDeclList(eps) funcDefList(eps) main funcBody
+//            funcBody -> optLocal(eps) do statementList(eps) end
+main
+do
+end

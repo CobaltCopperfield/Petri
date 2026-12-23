@@ -1,0 +1,17 @@
+// ERROR CASE (TMA 1 rules): malformed lexemes. Each one is reported with its
+// position and the token is still passed on, so scanning and parsing go on.
+main
+local
+  integer a : ;
+  float   f : ;
+do
+  a = 012 ;          // integer with a leading zero
+  f = 1.50 ;         // fraction ends in 0
+  f = 3. ;           // no digit after the point
+  a = _count ;       // identifier starting with '_'
+  a = 9lives ;       // identifier starting with a digit
+  a = a $ 1 ;        // illegal character
+  f = 0.0 ;          // valid
+  f = 12.5e+3 ;      // valid
+end
+/* this comment is never closed

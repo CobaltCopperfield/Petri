@@ -1,0 +1,55 @@
+// sample source program for the predictive parser.
+// Exercises: classes, inheritance, member declarations, out-of-line function
+// definitions (sr), arrays, all statement forms, idnest chains and every
+// operator class.
+
+class BASE {
+  public integer tag : ;
+} ;
+
+class LIST inherits BASE {
+  public  integer size : ;
+  private float   data : [ 100 ] ;
+  public  BASE    owner : ;
+  public  insert ( integer v ) : void ;
+} ;
+
+/* out-of-line member definition - uses the scope-resolution operator */
+LIST :: insert ( integer v ) : void ;
+local
+  integer i : ;
+do
+  i = 0 ;
+  while ( i < 100 ) do
+    data [ i ] = v ;
+    i = i + 1 ;
+  end ;
+end
+
+helper ( integer a , integer b ) : integer ;
+local
+  integer t : ;
+  float   f : ;
+do
+  t = a * b + 2 ;
+  t = - a + 1 ;
+  f = 1.5 + 2.0e3 ;
+  t = a and b or t ;
+  if ( t > 10 ) then do
+    t = t - 1 ;
+  end else do
+    t = t + 1 ;
+  end ;
+  return ( t ) ;
+end
+
+main
+local
+  integer n : ;
+  LIST    l : ;
+do
+  read ( n ) ;
+  n = helper ( n , 3 ) ;
+  l . insert ( n ) ;
+  write ( n ) ;
+end

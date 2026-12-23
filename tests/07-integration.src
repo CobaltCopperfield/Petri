@@ -1,0 +1,57 @@
+// A realistic program combining everything: a class hierarchy, an out-of-line
+// member definition, a free function, arrays, control flow and I/O.
+// This is the file to read for a sense of what the language looks like.
+
+class SHAPE {
+  public  integer sides : ;
+  private float   area  : ;
+  public  scale ( float f ) : float ;
+} ;
+
+class SQUARE inherits SHAPE {
+  public integer corner : [ 4 ] [ 2 ] ;
+  public SHAPE   parent : ;
+} ;
+
+SHAPE :: scale ( float f ) : float ;
+local
+  float r : ;
+do
+  r = f * 2.0 ;
+  return ( r ) ;
+end
+
+area ( integer w , integer h ) : integer ;
+local
+  integer a : ;
+do
+  a = w * h ;
+  if ( a < 0 ) then a = - a ; else ;
+  return ( a ) ;
+end
+
+main
+local
+  integer w : ;
+  integer h : ;
+  integer total : ;
+  integer sizes : [ 10 ] ;
+  SQUARE  s : ;
+do
+  read ( w ) ;
+  read ( h ) ;
+  total = 0 ;
+  s . parent . sides = 4 ;
+
+  while ( w > 0 ) do
+    sizes [ w ] = area ( w , h ) ;
+    total = total + sizes [ w ] ;
+    w = w - 1 ;
+  end ;
+
+  if ( total > 100 ) then do
+    write ( total ) ;
+  end else do
+    write ( 0 ) ;
+  end ;
+end

@@ -1,0 +1,10 @@
+// ERROR CASE: illegal characters.  These are reported by the SCANNER, counted
+// separately from syntax errors, and skipped so that parsing can continue.
+main
+local
+  integer a : ;
+do
+  a = 1 @ 2 ;
+  a = a # 3 ;
+  a = 4 ;
+end

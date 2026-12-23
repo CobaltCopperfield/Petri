@@ -1,0 +1,126 @@
+// ===================================================================
+// SEMANTIC ERROR DEMONSTRATION
+//
+// This program is SYNTACTICALLY correct: the scanner reports nothing and
+// both parsers accept it. Every fault in it is a semantic fault, so it
+// exercises the whole rule set of the analyser -- each of the error codes
+// E01..E30 and each of the warning codes W01..W11 is triggered at least
+// once. The comment beside a line names the rule it violates.
+// ===================================================================
+
+class SHAPE {
+  public  integer sides  : ;
+  private float   secret : ;
+  public  area ( ) : float ;             // R23/E11: declared, never defined
+  public  draw ( ) : void ;              // R23/E11: declared, never defined
+  public  integer sides  : ;             // R6/E07 : member already declared
+} ;
+
+class SHAPE {                            // R5/E05 : class already declared
+  public integer x : ;
+} ;
+
+class GHOST inherits MISSING {           // R8/E10 : base class not declared
+  public integer g : ;                   // (and R21/W04: GHOST is never used)
+} ;
+
+class LOOP_A inherits LOOP_B {           // R9/E09 : circular inheritance
+  public integer a : ;
+} ;
+
+class LOOP_B inherits LOOP_A {           // R9/E09 : the other half of the cycle
+  public integer b : ;
+} ;
+
+class BOX {
+  public  integer cells : [ 4 ] [ 3 ] ;
+  public  UNKNOWN slot  : ;              // R11/E03: type UNKNOWN is not declared
+  public  integer empty : [ 0 ] ;        // R12/W07: zero-sized dimension
+  public  fill  ( integer n ) : integer ;
+  public  shade ( ) : void ;
+  private integer key   : ;
+} ;
+
+/* ---- function definitions ---------------------------------------- */
+
+BOX :: wipe ( ) : void ;                 // R24/E12: BOX declares no 'wipe'
+do
+end
+
+BOX :: fill ( float n ) : integer ;      // R25/E13: declared ( integer ) : integer
+do
+  return ( 1 ) ;
+end
+
+BOX :: shade ( ) : void ;
+local
+  integer cells : ;                      // R16/W02: shadows the member BOX::cells
+  integer t     : ;
+  integer t     : ;                      // R4/E04 : already declared in this scope
+  float   loose : [ ] ;                  // R13/W06: no bound, so no storage size
+do
+  key = 1 ;                              // legal: private, but used inside BOX
+  t   = 2 ;
+end
+
+twice ( integer v , integer v ) : integer ;   // R7/E08 : duplicate parameter
+do
+end                                      // R28/E28: no return in a non-void function
+
+twice ( integer v ) : integer ;          // R3/E06 : 'twice' is already defined
+do
+  return ( v ) ;
+end
+
+ping ( ) : void ;
+do
+  return ( 1 ) ;                         // R26/E27: a void function returns a value
+end
+
+bad ( ) : integer ;                      // R22/W05: defined but never called
+local
+  SHAPE s : ;
+do
+  return ( s ) ;                         // R26/E27: returns SHAPE, expected integer
+end
+
+/* ---- the program body -------------------------------------------- */
+
+main
+local
+  integer i      : ;
+  float   f      : ;
+  integer grid   : [ 3 ] [ 3 ] ;
+  BOX     b      : ;
+  BOX     shelf  : [ 2 ] [ 2 ] ;
+  SHAPE   s      : ;
+  integer unused : ;                     // R20/W01: declared but never used
+do
+  i = ghost ;                            // R17/E01: 'ghost' is not declared
+  i = nosuch ( 1 ) ;                     // R18/E02: no such function
+  i = f ;                                // R14/E14: float cannot narrow to integer
+  f = i ;                                // R15/W03: integer is widened to float
+  i = i + s ;                            // R29/E15: a class is not an operand of '+'
+  i = f and i ;                          // R30/E16: 'and' needs integer operands
+  i = grid [ f ] [ 1 ] ;                 // R31/E17: the subscript is a float
+  i = grid [ 1 ] [ 2 ] [ 3 ] ;           // R32/E18: 3 subscripts, 2 dimensions
+  i = i [ 1 ] ;                          // R33/E19: 'i' is not an array
+  i = twice ( 1 , 2 ) ;                  // R19/E20: 'twice' takes 1 argument
+  i = twice ( s ) ;                      // R19/E21: SHAPE given for an integer
+  i = BOX ( 3 ) ;                        // R18/E22: 'BOX' is a class, not a function
+  i = twice ;                            // R17/E23: a function is not a variable
+  i = i . sides ;                        // R10/E24: integer has no members
+  i = b . nothere ;                      // R10/E25: BOX has no member 'nothere'
+  f = s . secret ;                       // R27/E26: 'secret' is private to SHAPE
+  i = b . cells ( 1 ) ;                  // R18/E22: 'cells' is data, not a function
+  i = b . fill ;                         // R17/E23: 'fill' is a function
+  b . fill ( ) ;                         // R19/E20: 'fill' takes 1 argument
+  i = shelf [ 0 ] . cells [ 1 ] [ 1 ] ;  // R32/W08 then R10/E24: still an array
+  read ( b ) ;                           // R34/E29: read needs integer or float
+  write ( grid ) ;                       // R35/E30: write cannot print an array
+  grid = grid ;                          // R36/W10: only the reference is copied
+  i = grid [ 1 ] ;                       // R14/E14: integer[3] is not an integer
+  ping ( ) ;
+  return ( i ) ;                         // R37/W11: main discards the value
+  i = 1 ;                                // R38/W09: unreachable
+end
